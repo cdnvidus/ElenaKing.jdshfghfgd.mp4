@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Site Notice</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #000;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.background {
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.85)),
+    url("https://images.unsplash.com/photo-1497366754035-f200968a6e72");
+  background-size: cover;
+  background-position: center;
+  filter: blur(12px);
+  transform: scale(1.08);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal {
+  width: 100%;
+  max-width: 340px;
+  background: #151515;
+  border: 1px solid #303030;
+  border-radius: 15px;
+  padding: 25px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 15px 50px rgba(0,0,0,.5);
+}
+
+.modal h2 {
+  font-size: 21px;
+  margin-bottom: 17px;
+}
+
+.modal p {
+  color: #bbb;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.continue {
+  background: #5145e8;
+  color: white;
+}
+
+.leave {
+  background: #292929;
+  color: #ccc;
+}
+
+.btn:hover {
+  opacity: .88;
+}
+
+.hidden {
+  display: none;
+}
+
+@media(max-width:480px) {
+  .modal {
+    max-width: 100%;
+    padding: 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="overlay" id="notice">
+  <div class="modal">
+
+    <h2>ℹ️ Site Notice</h2>
+
+    <p>
+      Welcome! Please review the site information
+      before continuing.
+    </p>
+
+    <button class="btn continue" id="continueBtn">
+      Continue
+    </button>
+
+    <button class="btn leave" id="leaveBtn">
+      Leave
+    </button>
+
+  </div>
+</div>
+
+<script>
+const notice = document.getElementById("notice");
+
+document.getElementById("continueBtn")
+.addEventListener("click", function() {
+  notice.classList.add("hidden");
+});
+
+document.getElementById("leaveBtn")
+.addEventListener("click", function() {
+  window.location.href = "about:blank";
+});
+</script>
+
+</body>
+</html>
